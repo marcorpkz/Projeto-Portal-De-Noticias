@@ -1,0 +1,105 @@
+@media (max-width: 1279px) {
+    #secondary {
+        overflow-x: auto;
+        justify-content: start;
+        gap: 32px;
+        white-space: nowrap;
+        scrollbar-width: none;
+
+        a:nth-child(1) {
+            padding-left: 0;
+        }
+
+        a:nth-child(7) {
+            padding-right: 0;
+        }
+    }
+
+    #featured .card::before {
+        top: 15%;
+    }
+
+    #weekly {
+        &>div {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        img {
+            width: 100%;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+    }
+}
+
+@media (max-width: 1024px) {
+    main {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+        "featured"
+        "weekly"
+        "ai"
+        "aside";
+        row-gap: 56px;
+    }
+
+    #featured {
+        grid-auto-flow: row;
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding-inline: 16px;
+    }
+
+    #primary strong {
+        display: none;
+    }
+
+    main {
+        margin-block: 24px;
+        row-gap: 48px;
+    }
+
+    #featured {
+        .grid-cols-2 {
+            grid-template-columns: 1fr;
+        }
+
+        &>.card img {
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+        }
+
+        .card::before {
+            top: 30%;
+        }
+
+        h2.text-2xl {
+            font-size: 20px;
+        }
+
+        figcaption {
+            padding: 16px;
+        }
+    }
+
+    #weekly {
+        &>div {
+            grid-template-columns: 1fr;
+        }
+
+        img {
+            height: 200px;
+        }
+    }
+
+    #ai article {
+        grid-template-columns: 1fr 96px;
+    }
+
+    #ai img {
+        width: 96px;
+    }
+}
